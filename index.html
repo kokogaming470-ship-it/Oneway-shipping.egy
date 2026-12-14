@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OneWay Shipping - حلول شحن ذكية وسريعة حول العالم">
+  <title>OneWay Shipping | شحن ذكي حول العالم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 8v16l12 6 12-6V8L16 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 8v16" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="4" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">OneWay</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link">المميزات</a>
+        <a href="#tracking" class="nav-link">التتبع</a>
+        <a href="#pricing" class="nav-link">الأسعار</a>
+        <a href="#contact" class="nav-link">تواصل</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="loginBtn">تسجيل الدخول</button>
+        <button class="btn btn-primary" id="signupBtn">ابدأ مجاناً</button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>إطلاق النسخة 3.0 - أسرع بنسبة 40%</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line">شحن ذكي،</span>
+          <span class="title-line title-highlight">بلا حدود</span>
+        </h1>
+
+        <p class="hero-description">
+          منصة اللوجستيات الأكثر تطوراً في المنطقة. تتبع فوري، أسعار شفافة،
+          وتوصيل مضمون لـ <strong>195+ دولة</strong> حول العالم.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number" data-count="195">0</span>
+            <span class="stat-label">دولة</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="50000">0</span>
+            <span class="stat-label">شريك</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="99.8">0</span>
+            <span class="stat-label">% نجاح</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="24">0</span>
+            <span class="stat-label">ساعة دعم</span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" id="heroCta">
+            <span>احسب شحنتك الآن</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="btn btn-secondary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>شاهد العرض التوضيحي</span>
+          </button>
+        </div>
+
+        <div class="hero-trust">
+          <span class="trust-text">يثق بنا قادة الصناعة:</span>
+          <div class="trust-logos">
+            <div class="trust-logo" data-name="Aramex">Aramex</div>
+            <div class="trust-logo" data-name="DHL">DHL</div>
+            <div class="trust-logo" data-name="FedEx">FedEx</div>
+            <div class="trust-logo" data-name="UPS">UPS</div>
+            <div class="trust-logo" data-name="SMSA">SMSA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual - Interactive Shipping Calculator -->
+      <div class="hero-visual">
+        <div class="visual-container">
+          <div class="calculator-card glass-card" id="calcCard">
+            <div class="calc-header">
+              <h3>احسب تكلفة الشحن</h3>
+              <div class="calc-badge">مباشر</div>
+            </div>
+
+            <div class="calc-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>من</label>
+                  <div class="select-wrapper">
+                    <select id="fromCountry" class="glass-select">
+                      <option value="SA">السعودية 🇸🇦</option>
+                      <option value="AE">الإمارات 🇦🇪</option>
+                      <option value="EG">مصر 🇪🇬</option>
+                      <option value="KW">الكويت 🇰🇼</option>
+                      <option value="QA">قطر 🇶🇦</option>
+                      <option value="BH">البحرين 🇧🇭</option>
+                      <option value="OM">عُمان 🇴🇲</option>
+                      <option value="JO">الأردن 🇯🇴</option>
+                      <option value="LB">لبنان 🇱🇧</option>
+                      <option value="MA">المغرب 🇲🇦</option>
+                    </select>
+                    <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <button class="swap-btn" id="swapBtn" aria-label="تبديل الدول">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18"></path>
+                  </svg>
+                </button>
+                <div class="form-group">
+                  <label>إلى</label>
+                  <div class="select-wrapper">
+                    <select id="toCountry" class="glass-select">
+                      <option value="US">الولايات المتحدة 🇺🇸</option>
+                      <option value="CN">الصين 🇨🇳</option>
+                      <option value="DE">ألمانيا 🇩🇪</option>
+                      <option value="GB">المملكة المتحدة 🇬🇧</option>
+                      <option value="TR">تركيا 🇹🇷</option>
+                      <option value="IN">الهند 🇮🇳</option>
+                      <option value="JP">اليابان 🇯🇵</option>
+                      <option value="SG">سنغافورة 🇸🇬</option>
+                      <option value="CA">كندا 🇨🇦</option>
+                      <option value="AU">أستراليا 🇦🇺</option>
+                    </select>
+                    <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>الوزن (كجم)</label>
+                  <input type="number" id="weight" class="glass-input" placeholder="1" min="0.1" max="1000" step="0.1" value="1">
+                </div>
+                <div class="form-group">
+                  <label>الأبعاد (سم)</label>
+                  <div class="dimensions-input">
+                    <input type="number" class="glass-input dim-input" placeholder="ط" min="1" value="30">
+                    <span>×</span>
+                    <input type="number" class="glass-input dim-input" placeholder="ع" min="1" value="20">
+                    <span>×</span>
+                    <input type="number" class="glass-input dim-input" placeholder="ع" min="1" value="15">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>نوع الخدمة</label>
+                  <div class="service-tabs">
+                    <button class="service-tab active" data-service="express">سريع</button>
+                    <button class="service-tab" data-service="standard">عادي</button>
+                    <button class="service-tab" data-service="economy">اقتصادي</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>القيمة (للجمارك)</label>
+                  <input type="number" id="value" class="glass-input" placeholder="100" min="0" step="10" value="100">
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-full calc-submit">
+                <span class="btn-text">احسب السعر</span>
+                <span class="btn-loading" style="display:none">
+                  <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                    <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+                  </svg>
+                  جاري الحساب...
+                </span>
+              </button>
+            </div>
+
+            <div class="calc-result glass-result" id="calcResult" style="display:none">
+              <div class="result-header">
+                <span class="result-badge">أفضل سعر</span>
+                <span class="result-time">صالح لـ 24 ساعة</span>
+              </div>
+              <div class="result-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount" id="priceAmount">0</span>
+                <span class="price-suffix">USD</span>
+              </div>
+              <div class="result-details">
+                <div class="detail-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                  <span>تأمين مشمول</span>
+                </div>
+                <div class="detail-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span id="deliveryTime">3-5 أيام</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-full" id="bookNow">احجز الآن</button>
+            </div>
+          </div>
+
+          <!-- Floating Elements around calculator -->
+          <div class="floating-elements">
+            <div class="float-item float-1">
+              <div class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+              <span>تتبع مباشر</span>
+            </div>
+            <div class="float-item float-2">
+              <div class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <span>تأمين مجاني</span>
+            </div>
+            <div class="float-item float-3">
+              <div class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M8 21h8M12 17v4"></path>
+                </svg>
+              </div>
+              <span>دفع عند الاستلام</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">لماذا OneWay؟</span>
+        <h2 class="section-title">مصمم لـ <span class="highlight">المستقبل</span></h2>
+        <p class="section-description">تقنيات متطورة تحوّل الشحن من عبء إلى ميزة تنافسية</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card glass-card" data-feature="tracking">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <h3>تتبع ذكي بالذكاء الاصطناعي</h3>
+          <p>تنبؤات دقيقة بمواعيد الوصول، تنبيهات استباقية، وتحليل مسارات مثالي يوفر وقتاً ومالاً</p>
+          <div class="feature-tags">
+            <span class="tag">GPS مباشر</span>
+            <span class="tag">تنبيهات ذكية</span>
+            <span class="tag">API مفتوح</span>
+          </div>
+        </article>
+
+        <article class="feature-card glass-card" data-feature="customs">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10V7l-7-4-7 4v3M3 17v4l7 4 7-4v-3M3 3l18 18"></path>
+            </svg>
+          </div>
+          <h3>إجراءات جمركية آلية</h3>
+          <p>إكمال المستندات الجمركية تلقائياً، حساب الرسوم مقدماً، وتخليص سريع في 195+ دولة</p>
+          <div class="feature-tags">
+            <span class="tag">HS Code ذكي</span>
+            <span class="tag">فواتير آلية</span>
+            <span class="tag">دفع رسوم مسبق</span>
+          </div>
+        </article>
+
+        <article class="feature-card glass-card" data-feature="insurance">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>حماية شاملة</h3>
+          <p>تأمين تلقائي يصل لـ $100,000، مطالبات فورية، وتعويض خلال 48 ساعة فقط</p>
+          <div class="feature-tags">
+            <span class="tag">تأمين مشمول</span>
+            <span class="tag">مطالبات فورية</span>
+            <span class="tag">تعويض سريع</span>
+          </div>
+        </article>
+
+        <article class="feature-card glass-card" data-feature="network">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3>شبكة عالمية موحدة</h3>
+          <p>وصول لـ 50,000+ شريك لوجستي، مستودعات ذكية في 200+ مدينة، وتجميع شحنات ذكي</p>
+          <div class="feature-tags">
+            <span class="tag">50K+ شريك</span>
+            <span class="tag">200+ مدينة</span>
+            <span class="tag">تجميع ذكي</span>
+          </div>
+        </article>
+
+        <article class="feature-card glass-card" data-feature="analytics">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h3>لوحة تحليلات متقدمة</h3>
+          <p>تقارير أداء فورية، تحسين التكاليف بالذكاء الاصطناعي، وتكامل ERP/API سلس</p>
+          <div class="feature-tags">
+            <span class="tag">تقارير آنية</span>
+            <span class="tag">تحسين تكاليف</span>
+            <span class="tag">تكامل ERP</span>
+          </div>
+        </article>
+
+        <article class="feature-card glass-card" data-feature="support">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <h3>دعم خبير 24/7</h3>
+          <p>فريق لوجستي متخصص يتحدث 12 لغة، مدير حساب مخصص للشركات، وحل مشاكل استباقي</p>
+          <div class="feature-tags">
+            <span class="tag">12 لغة</span>
+            <span class="tag">مدير حساب</span>
+            <span class="tag">SLA مضمون</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Tracking Section -->
+  <section class="tracking" id="tracking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">تتبع مباشر</span>
+        <h2 class="section-title">راقب شحنتك <span class="highlight">لحظة بلحظة</span></h2>
+        <p class="section-description">أدخل رقم التتبع وشاهد الرحلة كاملة على الخريطة التفاعلية</p>
+      </div>
+
+      <div class="tracking-container">
+        <div class="tracking-input glass-card">
+          <div class="tracking-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="trackingInput" class="glass-input tracking-input-field" placeholder="أدخل رقم التتبع (مثال: OW123456789)" autocomplete="off">
+            <button class="btn btn-primary" id="trackBtn">تتبع</button>
+          </div>
+          <div class="tracking-examples">
+            <span>جرب: </span>
+            <button class="example-btn" data-track="OW123456789">OW123456789</button>
+            <button class="example-btn" data-track="OW987654321">OW987654321</button>
+            <button class="example-btn" data-track="OW555666777">OW555666777</button>
+          </div>
+        </div>
+
+        <div class="tracking-map glass-card" id="trackingMap">
+          <div class="map-placeholder">
+            <div class="map-canvas" id="mapCanvas"></div>
+            <div class="map-overlay" id="mapOverlay">
+              <div class="shipment-info" id="shipmentInfo">
+                <div class="shipment-status" id="shipmentStatus">
+                  <span class="status-indicator"></span>
+                  <span class="status-text">أدخل رقم التتبع للبدء</span>
+                </div>
+                <div class="shipment-progress" id="shipmentProgress" style="display:none">
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                  </div>
+                  <div class="progress-labels">
+                    <span>الاستلام</span>
+                    <span>في الطريق</span>
+                    <span>التسليم</span>
+                  </div>
+                </div>
+                <div class="shipment-details" id="shipmentDetails" style="display:none">
+                  <div class="detail-row">
+                    <span class="detail-label">الموقع الحالي</span>
+                    <span class="detail-value" id="currentLocation">-</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">التسليم المتوقع</span>
+                    <span class="detail-value" id="eta">-</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">الناقل</span>
+                    <span class="detail-value" id="carrier">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="tracking-timeline" id="trackingTimeline" style="display:none">
+            <h4>رحلة الشحنة</h4>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">أسعار شفافة</span>
+        <h2 class="section-title">ادفع لـ <span class="highlight">ما تستخدمه فقط</span></h2>
+        <p class="section-description">لا رسوم خفية، لا التزامات طويلة، إلغاء في أي وقت</p>
+      </div>
+
+      <div class="pricing-toggle">
+        <span>شهري</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="billingToggle">
+          <span class="toggle-slider"></span>
+        </label>
+        <span>سنوي <span class="save-badge">وفر 20%</span></span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card glass-card" data-tier="starter">
+          <div class="pricing-header">
+            <h3>البداية</h3>
+            <p>للأفراد والمتاجر الصغيرة</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount monthly" data-monthly="0" data-yearly="0">0</span>
+            <span class="price-period">/الشهر</span>
+          </div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> حتى 50 شحنة/شهر</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تتبع أساسي</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تأمين حتى $100</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> دعم عبر الإيميل</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> API أساسي (1000 طلب)</li>
+          </ul>
+          <button class="btn btn-outline btn-full">ابدأ مجاناً</button>
+        </article>
+
+        <article class="pricing-card glass-card featured" data-tier="pro">
+          <div class="pricing-badge">الأكثر شيوعاً</div>
+          <div class="pricing-header">
+            <h3>احترافي</h3>
+            <p>للشركات الناشئة والمتنامية</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount monthly" data-monthly="49" data-yearly="39">49</span>
+            <span class="price-period">/الشهر</span>
+          </div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> حتى 2,000 شحنة/شهر</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تتبع متقدم + تنبيهات</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تأمين حتى $10,000</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> دعم أولوي 24/7</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> API كامل (100K طلب)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تكامل Shopify/WooCommerce</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تقارير تحليلية</li>
+          </ul>
+          <button class="btn btn-primary btn-full">ابدأ التجربة المجانية</button>
+        </article>
+
+        <article class="pricing-card glass-card" data-tier="enterprise">
+          <div class="pricing-header">
+            <h3>مؤسسي</h3>
+            <p>للشركات الكبيرة والكميات العالية</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-custom">مخصص</span>
+          </div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> شحنات غير محدودة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تتبع بالذكاء الاصطناعي</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تأمين حتى $100,000+</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> مدير حساب مخصص</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> API غير محدود + Webhooks</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تكامل ERP مخصص</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> SLA مضمون 99.9%</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تدريب فريق مجاني</li>
+          </ul>
+          <button class="btn btn-outline btn-full">تواصل مع المبيعات</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">آراء العملاء</span>
+        <h2 class="section-title">موثوق من <span class="highlight">آلاف الشركات</span></h2>
+      </div>
+
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"وفرنا 40% من تكاليف الشحن في أول 3 أشهر. التكامل مع متجرنا كان سلساً والدعم متميز."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">أح</div>
+              <div class="author-info">
+                <span class="author-name">أحمد المنصوري</span>
+                <span class="author-role">مؤسس، متجر إلكتري</span>
+              </div>
+            </div>
+            <div class="testimonial-logo">إلكتري</div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"التتبع بالذكاء الاصطناعي غير طريقة عملنا تماماً. العملاء الآن يعرفون مكان طلبهم بدقة."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">سأ</div>
+              <div class="author-info">
+                <span class="author-name">سارة العتيبي</span>
+                <span class="author-role">مديرة عمليات، فاشن ستور</span>
+              </div>
+            </div>
+            <div class="testimonial-logo">فاشن ستور</div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"أتمتة الجمارك وحدها وفرت علينا فريقاً كاملاً. التوسع للأسواق العالمية أصبح سهلاً."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">خا</div>
+              <div class="author-info">
+                <span class="author-name">خالد الشمري</span>
+                <span class="author-role">CTO، جلوبال تك</span>
+              </div>
+            </div>
+            <div class="testimonial-logo">جلوبال تك</div>
+          </article>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevTestimonial" aria-label="السابق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextTestimonial" aria-label="التالي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-card glass-card">
+        <div class="cta-content">
+          <h2>جاهز لتبسيط شحنك؟</h2>
+          <p>انضم لـ 10,000+ شركة تثق بـ OneWay. ابدأ مجاناً خلال دقائق، لا بطاقة ائتمان مطلوبة.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary btn-lg" id="ctaPrimary">
+              <span>إنشاء حساب مجاني</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="ctaSecondary">جدولة عرض توضيحي</button>
+          </div>
+          <p class="cta-trust">إعداد في 5 دقائق • إلغاء في أي وقت • متوافق مع GDPR</p>
+        </div>
+        <div class="cta-visual">
+          <div class="dashboard-preview">
+            <div class="dashboard-header">
+              <div class="dashboard-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="dashboard-content">
+              <div class="dash-stat"><span class="dash-label">شحنات نشطة</span><span class="dash-value">247</span></div>
+              <div class="dash-stat"><span class="dash-label">في الطريق</span><span class="dash-value">89</span></div>
+              <div class="dash-stat"><span class="dash-label">تم التسليم</span><span class="dash-value">1,234</span></div>
+              <div class="dash-stat"><span class="dash-label">توفير هذا الشهر</span><span class="dash-value">$12,450</span></div>
+            </div>
+          </div>
+          <div class="drone-visualization" style="margin-top: var(--space-2xl); padding: var(--space-xl); background: var(--color-bg); border-radius: var(--radius-xl); border: 1px solid var(--color-border);">
+            <h3 class="section-title" style="margin-bottom: var(--space-md); color: var(--color-text); text-align: center;">Visualization Drone Preview</h3>
+            <div class="drone-preview" style="width: 100%; height: 200px; margin: 0 auto var(--space-lg);">
+              <div class="drone-body">
+                <div class="drone-propeller prop-1"></div>
+                <div class="drone-propeller prop-2"></div>
+              </div>
+            </div>
+            <div class="drone-stats" style="display: flex; justify-content: center; gap: var(--space-xl); flex-wrap: wrap; color: var(--color-text-secondary); font-size: var(--text-sm);">
+              <div>
+                <div style="font-size: var(--text-lg); color: var(--color-primary);">360°</div>
+                <div>Coverage</div>
+              </div>
+              <div>
+                <div style="font-size: var(--text-lg); color: var(--color-primary);">4K</div>
+                <div>Resolution</div>
+              </div>
+              <div>
+                <div style="font-size: var(--text-lg); color: var(--color-primary);">30min</div>
+                <div>Flight Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 2L4 8v16l12 6 12-6V8L16 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 8v16" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">OneWay</span>
+          </a>
+          <p>منصة اللوجستيات الذكية للشحن العالمي. سريع، آمن، وشفاف.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="#" class="social-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+            <a href="#" class="social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.166 3.166 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.166 3.166 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.166 3.166 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.166 3.166 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"></path><path d="M10.031 15.578v-6.428l6.627 3.213-6.627 3.215z"></path></svg></a>
+          </div>
+        </div>
+
+        <nav class="footer-nav">
+          <div class="footer-col">
+            <h4>المنتج</h4>
+            <ul>
+              <li><a href="#features">المميزات</a></li>
+              <li><a href="#pricing">الأسعار</a></li>
+              <li><a href="#">التكاملات</a></li>
+              <li><a href="#">API Docs</a></li>
+              <li><a href="#">سجل التحديثات</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>الشركة</h4>
+            <ul>
+              <li><a href="#">من نحن</a></li>
+              <li><a href="#">وظائف</a></li>
+              <li><a href="#">مدونة</a></li>
+              <li><a href="#">صحافة</a></li>
+              <li><a href="#">شراكة</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>الدعم</h4>
+            <ul>
+              <li><a href="#">مركز المساعدة</a></li>
+              <li><a href="#">تواصل معنا</a></li>
+              <li><a href="#">الحالة</a></li>
+              <li><a href="#">الأمان</a></li>
+              <li><a href="#">الخصوصية</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>قانوني</h4>
+            <ul>
+              <li><a href="#">شروط الخدمة</a></li>
+              <li><a href="#">سياسة الخصوصية</a></li>
+              <li><a href="#">اتفاقية SLA</a></li>
+              <li><a href="#">الامتثال</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 OneWay Shipping. جميع الحقوق محفوظة.</p>
+        <div class="footer-badges">
+          <span class="badge">SOC 2 Type II</span>
+          <span class="badge">GDPR Ready</span>
+          <span class="badge">PCI DSS</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content glass-card">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h3 id="modalTitle">تم الحساب بنجاح!</h3>
+      <p>تم إيجاد أفضل الأسعار لشحنتك. هل تريد المتابعة للحجز؟</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalClose">لاحقاً</button>
+        <button class="btn btn-primary" id="modalBook">احجز الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
