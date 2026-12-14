@@ -981,34 +981,6 @@ function createMovingTruck() {
   featuresSection.appendChild(truck);
 }
 
-// Ship sailing animation
-function createSailingShip() {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  const ship = document.createElement('div');
-  ship.className = 'sailing-ship';
-  ship.innerHTML = '⛵';
-  ship.style.cssText = `
-    position: absolute;
-    bottom: 70px;
-    font-size: 44px;
-    animation: sail 22s linear infinite;
-    right: -80px;
-    z-index: 1;
-  `;
-
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes sail {
-      to { right: 110%; }
-    }
-  `;
-
-  document.head.appendChild(style);
-  hero.appendChild(ship);
-}
-
 // Slow Motion Mode
 function initSlowMotionMode() {
   let slowMode = false;
